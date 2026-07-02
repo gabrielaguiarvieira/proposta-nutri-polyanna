@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polyanna Ducate — Nutricionista em Curitiba</title>
+<meta name="description" content="Nutrição funcional para emagrecimento saudável, SOP, endometriose, TPM, menopausa e infertilidade. Consultas com Polyanna Ducate na Clínica Pelvic, Curitiba.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --mist:#F3F1EC;
+  --mist-deep:#E9E4DA;
+  --ink:#26314A;
+  --ink-soft:#455166;
+  --slate:#5D708E;
+  --slate-deep:#42536D;
+  --slate-soft:#AEC0D6;
+  --terracotta:#C97C63;
+  --terracotta-deep:#A85F49;
+  --blush:#F3DDD3;
+  --stone:#7A8290;
+  --line:rgba(38,49,74,0.12);
+  --shadow:0 24px 70px -30px rgba(38,49,74,0.4);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+body{
+  font-family:'Manrope',sans-serif;
+  color:var(--ink);
+  background:var(--mist);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:500;
+  line-height:1.05;
+  letter-spacing:-0.01em;
+  color:var(--ink);
+}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+.container{max-width:1180px; margin:0 auto; padding:0 32px;}
+@media(max-width:640px){.container{padding:0 20px;}}
+
+.eyebrow{
+  font-size:0.74rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--terracotta-deep);
+}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:16px 30px; border-radius:100px; font-weight:600; font-size:0.94rem;
+  transition:transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--terracotta); color:#fff; box-shadow:0 14px 32px -12px rgba(201,124,99,0.6);}
+.btn-primary:hover{background:var(--terracotta-deep); transform:translateY(-2px);}
+.btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--slate); color:var(--slate-deep);}
+.btn-on-dark{background:transparent; color:var(--mist); border:1.5px solid rgba(243,241,236,0.4);}
+.btn-on-dark:hover{border-color:var(--mist); background:rgba(243,241,236,0.08);}
+.btn svg{width:18px; height:18px; flex-shrink:0;}
+
+/* ---------- NAV ---------- */
+header{position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 0; transition:background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;}
+header.scrolled{background:rgba(243,241,236,0.92); backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line); padding:14px 0;}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; gap:20px;}
+.logo-mark{display:flex; align-items:center; gap:11px; flex-shrink:0;}
+.logo-mark img{height:30px; width:auto;}
+.logo-mark .wordmark{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.35rem; color:var(--ink); white-space:nowrap;}
+.nav-links{display:flex; align-items:center; gap:34px; font-size:0.92rem; font-weight:600;}
+.nav-links a{position:relative; padding:4px 0;}
+.nav-links a::after{content:''; position:absolute; left:0; bottom:-2px; width:0; height:1.5px; background:var(--terracotta); transition:width 0.25s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex; align-items:center; gap:14px; flex-shrink:0;}
+.nav-cta .btn{padding:12px 22px; font-size:0.86rem;}
+.menu-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px; z-index:200; flex-shrink:0; color:var(--ink);}
+.menu-toggle span{display:block; width:24px; height:2px; background:currentColor; margin:5px 0; transition:0.3s;}
+
+@media(max-width:860px){
+  .nav-links{position:fixed; inset:0; background:var(--ink); color:var(--mist); flex-direction:column; justify-content:center; gap:30px; font-size:1.5rem; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; transform:translateX(100%); transition:transform 0.4s ease;}
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{color:var(--mist) !important;}
+  .nav-cta .btn-ghost{display:none;}
+  .menu-toggle{display:block;}
+}
+@media(max-width:480px){
+  .nav-cta .btn-primary span{display:none;}
+  .nav-cta .btn-primary{padding:13px;}
+}
+
+/* ---------- HERO ---------- */
+.hero{position:relative; padding:168px 0 0; overflow:hidden;}
+.hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center;}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr; gap:0;}}
+.hero-copy{position:relative; z-index:2; padding-bottom:80px;}
+.hero-eyebrow{display:inline-flex; align-items:center; gap:10px; margin-bottom:24px;}
+.hero-eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--terracotta);}
+.hero h1{font-size:clamp(2.5rem, 4.6vw, 4.1rem); max-width:600px;}
+.hero h1 em{font-style:italic; color:var(--terracotta-deep);}
+.hero p.lede{margin-top:26px; max-width:460px; font-size:1.1rem; color:var(--ink-soft);}
+.hero-actions{margin-top:38px; display:flex; flex-wrap:wrap; gap:16px;}
+.hero-tags{margin-top:52px; display:flex; flex-wrap:wrap; gap:10px;}
+.hero-tags span{font-size:0.82rem; font-weight:600; color:var(--slate-deep); background:#fff; border:1px solid var(--line); padding:8px 16px; border-radius:100px;}
+
+.hero-photo{position:relative; z-index:1; display:flex; align-items:flex-end; justify-content:center; height:100%;}
+.hero-photo-blob{position:absolute; width:480px; height:480px; border-radius:50%; background:linear-gradient(155deg, var(--slate-soft), var(--blush)); opacity:0.6; right:-40px; top:60px;}
+.hero-photo img{position:relative; z-index:2; max-height:640px; width:auto; margin:0 auto;}
+.hero-butterfly-bg{position:absolute; width:900px; height:900px; opacity:0.06; top:-120px; right:-260px; z-index:0;}
+@media(max-width:960px){
+  .hero-photo{margin-top:20px;}
+  .hero-photo img{max-height:440px;}
+  .hero-photo-blob{width:320px; height:320px; right:10px;}
+}
+
+/* ---------- BUTTERFLY DIVIDER (signature) ---------- */
+.wing-divider{position:relative; height:140px; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+.wing-divider img{width:64px; height:64px; opacity:0; transform:translateY(14px) scale(0.85); object-fit:contain;}
+.wing-divider.revealed img{animation:wingRise 1.1s cubic-bezier(0.2,0.8,0.2,1) forwards;}
+@keyframes wingRise{to{opacity:0.75; transform:translateY(0) scale(1);}}
+.wing-divider.dark img{filter:invert(1) brightness(1.6);}
+
+/* ---------- SECTION SHARED ---------- */
+section{padding:110px 0;}
+@media(max-width:640px){section{padding:76px 0;}}
+.section-head{max-width:620px; margin-bottom:60px;}
+.section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+.section-head h2{font-size:clamp(2rem, 3.4vw, 2.8rem); margin-top:12px;}
+.section-head p{margin-top:16px; font-size:1.06rem; color:var(--stone);}
+
+/* ---------- SOBRE ---------- */
+.sobre{background:#fff;}
+.sobre-grid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:76px; align-items:center;}
+@media(max-width:900px){.sobre-grid{grid-template-columns:1fr; gap:44px;}}
+.sobre-photo{position:relative; border-radius:6px; overflow:hidden; box-shadow:var(--shadow);}
+.sobre-photo img{aspect-ratio:4/5; object-fit:cover;}
+.sobre-text p{font-size:1.08rem; color:var(--ink-soft); margin-top:18px;}
+.sobre-text p:first-of-type{margin-top:20px;}
+.specialty-list{margin-top:32px; display:flex; flex-wrap:wrap; gap:10px;}
+.specialty-list span{font-size:0.86rem; font-weight:600; color:var(--ink); background:var(--mist); border:1px solid var(--line); padding:9px 16px; border-radius:100px;}
+
+/* ---------- PROCESSO (3 etapas reais) ---------- */
+.processo{background:var(--mist);}
+.step-row{display:grid; grid-template-columns:repeat(3,1fr); gap:40px;}
+@media(max-width:820px){.step-row{grid-template-columns:1fr; gap:48px;}}
+.step{position:relative; padding-left:0;}
+.step-num{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:3.2rem; color:var(--slate-soft); line-height:1;}
+.step h3{font-size:1.5rem; margin-top:8px;}
+.step p{margin-top:12px; color:var(--stone); font-size:0.98rem;}
+.step-connector{display:none;}
+@media(min-width:821px){
+  .step:not(:last-child)::after{
+    content:''; position:absolute; top:22px; left:calc(100% + 20px); width:calc(100% - 40px);
+    border-top:1px dashed var(--line);
+  }
+}
+
+/* ---------- SERVIÇOS / BENEFÍCIOS ---------- */
+.servicos{background:var(--ink); color:var(--mist);}
+.servicos .eyebrow{color:var(--terracotta);}
+.servicos .section-head p{color:rgba(243,241,236,0.68);}
+.serv-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(243,241,236,0.12); border:1px solid rgba(243,241,236,0.12);}
+@media(max-width:900px){.serv-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.serv-grid{grid-template-columns:1fr;}}
+.serv-card{background:var(--ink); padding:38px 30px; display:flex; flex-direction:column; height:100%; transition:background 0.3s ease;}
+.serv-card:hover{background:#2f3b56;}
+.serv-card h3{font-size:1.22rem; color:var(--mist); font-weight:500;}
+.serv-card p{margin-top:12px; color:rgba(243,241,236,0.62); font-size:0.93rem; flex-grow:1;}
+.serv-card a.link{margin-top:22px; display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:0.86rem; color:var(--terracotta);}
+.serv-card a.link svg{width:15px; height:15px; transition:transform 0.2s ease;}
+.serv-card a.link:hover svg{transform:translateX(4px);}
+
+/* ---------- OFERTA ---------- */
+.oferta{background:#fff;}
+.plan-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+@media(max-width:900px){.plan-grid{grid-template-columns:1fr; max-width:440px; margin:0 auto;}}
+.plan{background:var(--mist); border:1px solid var(--line); border-radius:8px; padding:40px 32px; display:flex; flex-direction:column; transition:border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;}
+.plan:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+.plan.featured{border-color:var(--terracotta); background:#fff; position:relative; box-shadow:var(--shadow);}
+.plan.featured .tag{position:absolute; top:-13px; left:32px; background:var(--terracotta); color:#fff; font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:5px 13px; border-radius:100px;}
+.plan .plan-name{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.6rem;}
+.plan .plan-desc{color:var(--stone); font-size:0.92rem; margin-top:8px; margin-bottom:24px;}
+.plan ul{list-style:none; flex-grow:1; margin-bottom:32px;}
+.plan li{display:flex; gap:10px; align-items:flex-start; font-size:0.92rem; color:var(--ink-soft); padding:9px 0; border-top:1px solid var(--line);}
+.plan li:first-child{border-top:none;}
+.plan li svg{width:16px; height:16px; flex-shrink:0; margin-top:3px; color:var(--terracotta-deep);}
+.plan .btn{width:100%; justify-content:center;}
+
+/* ---------- CREDIBILIDADE ---------- */
+.credibilidade{background:var(--blush);}
+.cred-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(38,49,74,0.1); border:1px solid rgba(38,49,74,0.1);}
+@media(max-width:760px){.cred-grid{grid-template-columns:repeat(2,1fr);}}
+.cred-item{background:var(--blush); padding:36px 28px;}
+.cred-item b{display:block; font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:500; color:var(--terracotta-deep);}
+.cred-item span{font-size:0.87rem; color:var(--ink-soft); margin-top:6px; display:block;}
+
+/* ---------- LOCALIZAÇÃO ---------- */
+.local{background:#fff;}
+.local-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+@media(max-width:900px){.local-grid{grid-template-columns:1fr; gap:40px;}}
+.local-photos{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.local-photos img{border-radius:6px; box-shadow:var(--shadow); aspect-ratio:3/4; object-fit:cover;}
+.local-photos img:nth-child(2){margin-top:32px;}
+.local-card{background:var(--mist); border:1px solid var(--line); border-radius:8px; padding:40px;}
+.info-row{display:flex; gap:16px; padding:18px 0; border-top:1px solid var(--line);}
+.info-row:first-child{border-top:none; padding-top:0;}
+.info-row svg{width:20px; height:20px; flex-shrink:0; margin-top:2px; color:var(--terracotta-deep);}
+.info-row h4{font-size:0.95rem; font-weight:700;}
+.info-row p, .info-row a{font-size:0.92rem; color:var(--stone); margin-top:2px;}
+.info-row a:hover{color:var(--terracotta-deep);}
+.social-row{display:flex; gap:12px; margin-top:28px;}
+.social-btn{width:42px; height:42px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; transition:0.25s ease; background:#fff;}
+.social-btn:hover{background:var(--terracotta); border-color:var(--terracotta); color:#fff;}
+.social-btn svg{width:18px; height:18px;}
+
+/* ---------- CTA FINAL ---------- */
+.cta-final{background:var(--slate); color:#fff; text-align:center;}
+.cta-final h2{color:#fff; font-size:clamp(2rem,4vw,3rem); max-width:720px; margin:0 auto;}
+.cta-final p{margin-top:20px; font-size:1.1rem; color:rgba(255,255,255,0.82); max-width:560px; margin-left:auto; margin-right:auto;}
+.cta-final .btn-primary{margin-top:36px;}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink); color:rgba(243,241,236,0.7); padding:60px 0 32px;}
+.foot-top{display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap; padding-bottom:36px; border-bottom:1px solid rgba(243,241,236,0.12);}
+.foot-brand{display:flex; align-items:center; gap:10px;}
+.foot-brand img{height:26px;}
+.foot-brand .wordmark{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.25rem; color:var(--mist);}
+.foot-links{display:flex; gap:60px; flex-wrap:wrap;}
+.foot-col h5{font-size:0.76rem; text-transform:uppercase; letter-spacing:0.1em; color:rgba(243,241,236,0.45); margin-bottom:16px;}
+.foot-col a{display:block; font-size:0.92rem; padding:6px 0; color:rgba(243,241,236,0.8);}
+.foot-col a:hover{color:var(--terracotta);}
+.foot-bottom{display:flex; justify-content:space-between; padding-top:26px; font-size:0.82rem; color:rgba(243,241,236,0.45); flex-wrap:wrap; gap:10px;}
+
+/* ---------- WHATSAPP FLOAT ---------- */
+.wa-float{position:fixed; right:22px; bottom:22px; z-index:150; width:58px; height:58px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 32px -10px rgba(0,0,0,0.4); animation:pulse 2.6s ease infinite;}
+.wa-float svg{width:28px; height:28px; color:#fff;}
+@keyframes pulse{0%,100%{box-shadow:0 14px 32px -10px rgba(0,0,0,0.4);} 50%{box-shadow:0 14px 32px -10px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.12);}}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+a:focus-visible, button:focus-visible{outline:2px solid var(--terracotta); outline-offset:3px;}
+
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container nav-inner">
+    <a href="#topo" class="logo-mark">
+      <img src="assets/borboleta.png" alt="">
+      <span class="wordmark">Polyanna Ducate</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#servicos">Benefícios</a>
+      <a href="#oferta">Planos</a>
+      <a href="#contato">Localização</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contato" class="btn btn-ghost">Localização</a>
+      <a href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.29 1.19-1.78 1.24-.46.05-.95.24-3.18-.66-2.68-1.09-4.4-3.8-4.53-3.98-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.92-2.2.24-.26.53-.32.7-.32.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.14.29-.27.44-.14.16-.29.35-.41.47-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.87.27.13.45.2.51.31.07.11.07.62-.15 1.23z"/></svg>
+        <span>Agende sua consulta</span>
+      </a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-butterfly-bg" src="assets/borboleta.png" alt="">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal in">
+        <div class="hero-eyebrow"><span class="dot"></span><span class="eyebrow">Nutricionista · Clínica Pelvic, Curitiba</span></div>
+        <h1>Emagrecer com saúde, <em>sem restrições</em> — tratando a causa hormonal.</h1>
+        <p class="lede">Sou a Polyanna. Ajudo mulheres a emagrecer com saúde e a tratar, através da nutrição, SOP, endometriose, TPM, menopausa e infertilidade — com acompanhamento 100% personalizado.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.29 1.19-1.78 1.24-.46.05-.95.24-3.18-.66-2.68-1.09-4.4-3.8-4.53-3.98-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.92-2.2.24-.26.53-.32.7-.32.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.14.29-.27.44-.14.16-.29.35-.41.47-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.87.27.13.45.2.51.31.07.11.07.62-.15 1.23z"/></svg>
+            Agendar consulta
+          </a>
+          <a href="#processo" class="btn btn-ghost">Como funciona</a>
+        </div>
+        <div class="hero-tags">
+          <span>SOP</span><span>Endometriose</span><span>TPM</span><span>Menopausa</span><span>Infertilidade</span><span>Emagrecimento</span>
+        </div>
+      </div>
+      <div class="hero-photo reveal in">
+        <div class="hero-photo-blob"></div>
+        <img src="assets/foto-hero.png" alt="Polyanna Ducate, nutricionista">
+      </div>
+    </div>
+  </section>
+
+  <div class="wing-divider" id="wing1"><img src="assets/borboleta.png" alt=""></div>
+
+  <!-- SOBRE -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-photo reveal">
+          <img src="assets/foto-consultorio.jpg" alt="Polyanna Ducate em seu consultório">
+        </div>
+        <div class="sobre-text reveal">
+          <p class="eyebrow">Olá, seja bem-vinda</p>
+          <h2 style="margin-top:12px; font-size:clamp(1.9rem,3.2vw,2.5rem);">Um acompanhamento que respeita a sua rotina — não o contrário.</h2>
+          <p>Me chamo Polyanna, sou nutricionista, e tenho como objetivo ajudar mulheres a emagrecerem com saúde e sem restrições.</p>
+          <p>Além disso, trato através da nutrição: SOP, endometriose, TPM, menopausa e infertilidade — tudo isso com um acompanhamento nutricional 100% personalizado, de acordo com sua rotina, seus objetivos e suas principais dificuldades.</p>
+          <div class="specialty-list">
+            <span>Emagrecimento saudável</span>
+            <span>SOP</span>
+            <span>Endometriose</span>
+            <span>TPM</span>
+            <span>Menopausa</span>
+            <span>Infertilidade</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wing-divider" id="wing2"><img src="assets/borboleta.png" alt=""></div>
+
+  <!-- PROCESSO -->
+  <section class="processo" id="processo">
+    <div class="container">
+      <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+        <p class="eyebrow">O caminho da consulta</p>
+        <h2>Como funciona a consulta nutricional</h2>
+        <p>Três etapas, nesta ordem, para transformar sua rotina em resultado real.</p>
+      </div>
+      <div class="step-row reveal">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Anamnese</h3>
+          <p>Assim que você chegar ao consultório, vamos conversar e avaliar seu objetivo como um todo: melhorar sua saúde, ganhar massa magra, eliminar gordura, ter uma rotina mais saudável, melhorar seu desempenho físico, entre outras possibilidades.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Plano de ação</h3>
+          <p>Com o seu objetivo mapeado, montamos juntas um plano alimentar totalmente individualizado — respeitando sua rotina e suas preferências reais.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>Acompanhamento</h3>
+          <p>Suporte online diário durante 40 dias após a consulta, com ajustes de metas e plano de ação para te auxiliar a chegar no seu objetivo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS / BENEFÍCIOS -->
+  <section class="servicos" id="servicos">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">O que está incluso</p>
+        <h2>Benefícios em cada consulta</h2>
+        <p>Cada plano vem com as ferramentas certas para você não ficar sozinha entre uma consulta e outra.</p>
+      </div>
+    </div>
+    <div class="serv-grid reveal">
+      <div class="serv-card">
+        <h3>Suporte online diário</h3>
+        <p>Acompanhamento e suporte direto com a nutri durante 40 dias após a consulta.</p>
+        <a class="link" href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20suporte%20online%20di%C3%A1rio." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="serv-card">
+        <h3>Plano alimentar individualizado</h3>
+        <p>Você monta a dieta junto comigo — totalmente adaptada à sua rotina e seus objetivos.</p>
+        <a class="link" href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20plano%20alimentar%20individualizado." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="serv-card">
+        <h3>Suplementação e manipulados</h3>
+        <p>Indicação de suplementação e manipulados quando necessário para o seu caso.</p>
+        <a class="link" href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20suplementa%C3%A7%C3%A3o%20e%20manipulados." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="serv-card">
+        <h3>Materiais complementares</h3>
+        <p>Ebooks, guia de final de semana, planner e outros materiais exclusivos.</p>
+        <a class="link" href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20os%20materiais%20complementares." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="serv-card">
+        <h3>Metas e plano de ação</h3>
+        <p>Metas claras para te auxiliar a chegar no seu objetivo, com revisão ao longo do processo.</p>
+        <a class="link" href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20metas%20e%20plano%20de%20a%C3%A7%C3%A3o." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="serv-card">
+        <h3>A nutri na palma da sua mão</h3>
+        <p>Acesso direto via app Web Diet: plano alimentar, lista de substituição e materiais exclusivos.</p>
+        <a class="link" href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20app%20Web%20Diet." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section class="oferta" id="oferta">
+    <div class="container">
+      <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+        <p class="eyebrow">Como começar</p>
+        <h2>Escolha o ritmo do seu acompanhamento</h2>
+        <p>De uma sessão pontual a um acompanhamento de 6 meses — os valores são combinados diretamente no WhatsApp.</p>
+      </div>
+      <div class="plan-grid reveal">
+        <div class="plan">
+          <div class="plan-name">Sessão pontual</div>
+          <p class="plan-desc">Para quem quer uma avaliação inicial e sair com um plano de ação.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>1 consulta com anamnese completa</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Plano alimentar individualizado</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>7 dias de suporte online</li>
+          </ul>
+          <a href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Sess%C3%A3o%20Pontual." target="_blank" rel="noopener" class="btn btn-ghost">Consultar no WhatsApp</a>
+        </div>
+        <div class="plan featured">
+          <span class="tag">Mais procurado</span>
+          <div class="plan-name">Plano 90 dias</div>
+          <p class="plan-desc">O acompanhamento completo, com o suporte de 40 dias renovado ao longo do trimestre.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Consultas de retorno ao longo de 3 meses</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Suporte online diário via Web Diet</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Materiais complementares inclusos</li>
+          </ul>
+          <a href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Plano%20de%2090%20dias." target="_blank" rel="noopener" class="btn btn-primary">Consultar no WhatsApp</a>
+        </div>
+        <div class="plan">
+          <div class="plan-name">Plano 180 dias</div>
+          <p class="plan-desc">Para tratamentos hormonais mais profundos — SOP, endometriose, menopausa e infertilidade.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Acompanhamento contínuo por 6 meses</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Suplementação e manipulados quando indicado</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Reavaliações e metas atualizadas</li>
+          </ul>
+          <a href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Plano%20de%20180%20dias." target="_blank" rel="noopener" class="btn btn-ghost">Consultar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDIBILIDADE -->
+  <section class="credibilidade">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Por que confiar no acompanhamento</p>
+        <h2 style="font-size:clamp(1.8rem,3vw,2.3rem);">Estrutura pensada para resultado, não só para consulta.</h2>
+      </div>
+    </div>
+    <div class="cred-grid reveal">
+      <div class="cred-item"><b>Clínica Pelvic</b><span>Atendimento presencial em espaço dedicado à saúde da mulher</span></div>
+      <div class="cred-item"><b>40 dias</b><span>De suporte online diário após cada consulta</span></div>
+      <div class="cred-item"><b>Web Diet</b><span>Aplicativo próprio com plano alimentar e lista de substituição</span></div>
+      <div class="cred-item"><b>5</b><span>Condições hormonais tratadas via nutrição, além do emagrecimento</span></div>
+    </div>
+  </section>
+
+  <div class="wing-divider dark" id="wing3" style="background:var(--ink);"><img src="assets/borboleta.png" alt=""></div>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="local" id="contato" style="background:var(--ink); color:var(--mist);">
+    <div class="container">
+      <div class="local-grid">
+        <div class="reveal">
+          <p class="eyebrow" style="color:var(--terracotta);">Onde e como chegar</p>
+          <h2 style="margin-top:12px; font-size:clamp(1.9rem,3.2vw,2.5rem); color:var(--mist);">Atendo presencialmente em Curitiba — e online, em qualquer lugar do mundo.</h2>
+          <p style="margin-top:16px; color:rgba(243,241,236,0.68); font-size:1.05rem;">Presencial na Clínica Pelvic, um lugar aconchegante voltado para o cuidado da mulher.</p>
+          <div class="local-card" style="margin-top:32px; background:rgba(243,241,236,0.05); border-color:rgba(243,241,236,0.15);">
+            <div class="info-row" style="border-color:rgba(243,241,236,0.12);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-7.58 8-13A8 8 0 1 0 4 9c0 5.42 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+              <div><h4 style="color:var(--mist);">Endereço</h4><p style="color:rgba(243,241,236,0.68);">Av. Visconde de Guarapuava, 2764 — 9º andar, sala 903, Edifício Mid Work, Centro, Curitiba - PR, 80010-100</p></div>
+            </div>
+            <div class="info-row" style="border-color:rgba(243,241,236,0.12);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              <div><h4 style="color:var(--mist);">WhatsApp</h4><a style="color:rgba(243,241,236,0.68);" href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">(41) 99692-4600</a></div>
+            </div>
+            <div class="social-row">
+              <a class="social-btn" style="background:transparent; border-color:rgba(243,241,236,0.25); color:var(--mist);" href="https://www.instagram.com/nutripolyanna/" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+              </a>
+              <a class="social-btn" style="background:transparent; border-color:rgba(243,241,236,0.25); color:var(--mist);" href="https://www.facebook.com/nutri.polyanna/" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="local-photos reveal">
+          <img src="assets/clinica-interior-2.png" alt="Recepção da Clínica Pelvic">
+          <img src="assets/foto-recepcao-pelvic.jpg" alt="Polyanna Ducate na recepção da Clínica Pelvic">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <div class="container reveal">
+      <p class="eyebrow" style="color:rgba(255,255,255,0.75);">Pequenas atitudes geram grandes resultados</p>
+      <h2 style="margin-top:14px;">Se hoje você busca uma melhora na qualidade de vida, saiba que eu posso te ajudar.</h2>
+      <p>Fale comigo agora e agende sua consulta — presencial em Curitiba ou online, de qualquer lugar do mundo.</p>
+      <a href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.29 1.19-1.78 1.24-.46.05-.95.24-3.18-.66-2.68-1.09-4.4-3.8-4.53-3.98-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.92-2.2.24-.26.53-.32.7-.32.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.14.29-.27.44-.14.16-.29.35-.41.47-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.87.27.13.45.2.51.31.07.11.07.62-.15 1.23z"/></svg>
+        Agende a sua consulta
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="assets/borboleta.png" alt="">
+        <span class="wordmark">Polyanna Ducate</span>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>Navegação</h5>
+          <a href="#sobre">Sobre</a>
+          <a href="#processo">Como funciona</a>
+          <a href="#oferta">Planos</a>
+          <a href="#contato">Localização</a>
+        </div>
+        <div class="foot-col">
+          <h5>Contato</h5>
+          <a href="https://wa.me/5541996924600" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.instagram.com/nutripolyanna/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/nutri.polyanna/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Polyanna Ducate · Nutricionista — Todos os direitos reservados</span>
+      <span>Curitiba, PR</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5541996924600?text=Ol%C3%A1%21%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.29 1.19-1.78 1.24-.46.05-.95.24-3.18-.66-2.68-1.09-4.4-3.8-4.53-3.98-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.92-2.2.24-.26.53-.32.7-.32.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.14.29-.27.44-.14.16-.29.35-.41.47-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.87.27.13.45.2.51.31.07.11.07.62-.15 1.23z"/></svg>
+</a>
+
+<script>
+(function(){
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal, .wing-divider');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(entry.target.classList.contains('wing-divider') ? 'revealed' : 'in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>
